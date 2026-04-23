@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Админ: бронирования{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 1100px;">
+    <h2 class="mb-4">Бронирования гостей</h2>
+
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <label for="date_from" class="form-label">С даты</label>
+            <input type="date" id="date_from" name="date_from" value="{{ date_from }}" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label for="date_to" class="form-label">По дату</label>
+            <input type="date" id="date_to" name="date_to" value="{{ date_to }}" class="form-control">
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary me-2">Фильтр</button>
+            <a href="{% url 'accounts:admin_bookings' %}" class="btn btn-outline-secondary">Сбросить</a>
+        </div>
+    </form>
+
+    {% if bookings %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Тип номера</th>
+                    <th>Гость</th>
+                    <th>Даты</th>
+                    <th>Гостей</th>
+                    <th>Статус</th>
+                    <th>Сумма</th>
+                    <th>Room</th>
+                    <th>PMS ID</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for b in bookings %}
+                    <tr>
+                        <td>{{ b.id }}</td>
+                        <td>{{ b.room_type.name }}</td>
+                        <td>
+                            {{ b.guest_name }}
+                            {% if b.user %}
+                                <br><small class="text-muted">Аккаунт: {{ b.user.username }}</small>
+                            {% endif %}
+                        </td>
+                        <td>{{ b.check_in|date:"d.m.Y" }} — {{ b.check_out|date:"d.m.Y" }}</td>
+                        <td>{{ b.guests }}</td>
+                        <td>{{ b.get_status_display }}</td>
+                        <td>{{ b.total_price }} {{ b.currency }}</td>
+                        <td>{{ b.room_number|default:"—" }}</td>
+                        <td>{{ b.pms_id|default:"—" }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            Нет броней по заданным фильтрам.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

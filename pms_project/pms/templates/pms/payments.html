@@ -1,0 +1,99 @@
+{% extends 'pms/base.html' %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Отчет о платежах</h1>
+        <p class="page-subtitle">Группировка и сводка платежей за выбранный период.</p>
+    </div>
+    <form method="get" class="inline-form">
+        <div class="inline-form-row">
+            <div class="inline-field">
+                <label>С</label>
+                <input type="date" name="from" value="{{ start_date|date:'Y-m-d' }}">
+            </div>
+            <div class="inline-field">
+                <label>По</label>
+                <input type="date" name="to" value="{{ end_date|date:'Y-m-d' }}">
+            </div>
+            <div class="inline-field">
+                <label>&nbsp;</label>
+                <button type="submit" class="btn-secondary">Показать</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="summary-cards">
+    <div class="summary-card">
+        <div class="label">Наличные</div>
+        <div class="value">{{ summary.CASH|default:'0' }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="label">Карта</div>
+        <div class="value">{{ summary.CARD|default:'0' }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="label">Онлайн</div>
+        <div class="value">{{ summary.ONLINE|default:'0' }}</div>
+    </div>
+</div>
+
+{% for code, block in grouped_payments.items %}
+    <div class="card" style="margin-top: 20px;">
+        <h2 class="section-title">{{ block.title }}</h2>
+
+        {% if block.rows %}
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Бронь</th>
+                    <th>Комната</th>
+                    <th>Гость</th>
+                    <th>Сумма</th>
+                    <th>Метод</th>
+                    <th>Комментарий</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for p in block.rows %}
+                    <tr>
+                        <td>{{ p.created_at|date:"d.m.Y H:i" }}</td>
+                        <td>#{{ p.booking.id }}</td>
+                        <td>{% if p.booking.room %}{{ p.booking.room.number }}{% else %}-{% endif %}</td>
+                        <td>{{ p.booking.guest.first_name }} {{ p.booking.guest.last_name }}</td>
+                        <td>
+                            {% if p.is_canceled %}
+                                <span style="color:#ff6b81; text-decoration: line-through;">
+                                    -{{ p.amount }}
+                                </span>
+                            {% else %}
+                                {{ p.amount }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="pill pill-{{ p.method }}">
+                                {{ p.get_method_display }}
+                            </span>
+                        </td>
+                        <td>{{ p.comment }}</td>
+                        <td class="actions-cell">
+                            <a href="{% url 'pms:payment_edit' p.id %}" class="link-small">Изменить</a>
+                            <a href="{% url 'pms:payment_cancel' p.id %}" class="link-small link-danger">Аннулировать</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="payment-total">
+                Итого по "{{ block.title }}": {{ block.total }}
+            </div>
+        {% else %}
+            <p class="page-subtitle">Платежей нет.</p>
+        {% endif %}
+    </div>
+{% endfor %}
+
+{% endblock %}

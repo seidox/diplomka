@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Бронирование номера{% endblock %}
+
+{% block content %}
+<div class="booking-page">
+    <h1>Бронирование номера</h1>
+
+    {% if room_type %}
+        <h2>{{ room_type.name }}</h2>
+    {% endif %}
+
+    {% if check_in and check_out %}
+        <p>
+            Даты: {{ check_in }} – {{ check_out }}<br>
+            Гостей: {{ guests }}
+        </p>
+    {% endif %}
+
+    {% if pricing %}
+        <p>
+            Цена за ночь: {{ pricing.price_per_night }} {{ pricing.currency }}<br>
+            Итого за {{ pricing.nights }} ночей: {{ pricing.total_price }} {{ pricing.currency }}
+        </p>
+    {% endif %}
+
+    <hr>
+
+    <h3>Контактные данные гостя</h3>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div style="margin-bottom: 12px;">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label><br>
+                {{ field }}
+                {% if field.help_text %}
+                    <div style="font-size: 12px; opacity: 0.7;">{{ field.help_text }}</div>
+                {% endif %}
+                {% if field.errors %}
+                    <div style="color: #c00000; font-size: 12px;">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" style="padding: 10px 20px; border-radius: 8px; border: none; background:#004080; color:white;">
+            Подтвердить бронь
+        </button>
+    </form>
+
+    <p style="margin-top:16px;">
+        <a href="{% url 'booking:search' %}">Изменить параметры поиска</a>
+    </p>
+</div>
+{% endblock %}

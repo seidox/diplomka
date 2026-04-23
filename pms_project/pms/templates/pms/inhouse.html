@@ -1,0 +1,29 @@
+{% extends 'pms/base.html' %}
+{% block content %}
+<h1>Проживающие — {{ today|date:"d.m.Y" }}</h1>
+
+<table class="data-table">
+    <thead>
+    <tr>
+        <th>Бронь</th>
+        <th>Комната</th>
+        <th>Гость</th>
+        <th>Период</th>
+        <th>Гостей</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for b in bookings %}
+        <tr>
+            <td>#{{ b.id }}</td>
+            <td>{{ b.room.number }}</td>
+            <td>{{ b.guest.first_name }} {{ b.guest.last_name }}</td>
+            <td>{{ b.arrival_date|date:"d.m" }}–{{ b.departure_date|date:"d.m" }}</td>
+            <td>{{ b.guests_count }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5">Сейчас никто не проживает.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

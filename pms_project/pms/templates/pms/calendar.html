@@ -1,0 +1,518 @@
+{% extends 'pms/base.html' %}
+{% block content %}
+
+<style>
+/* ЛОКАЛЬНЫЙ СТИЛЬ ТОЛЬКО ДЛЯ ЭТОГО КАЛЕНДАРЯ */
+
+.cal-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border-top: 1px solid #26263a;
+    border-right: 1px solid #26263a;
+    margin-top: 10px;
+}
+
+.cal-table th,
+.cal-table td {
+    border-left: 1px solid #26263a;
+    border-bottom: 1px solid #26263a;
+}
+
+/* шапка с датами */
+.cal-room-header {
+    width: 140px;
+    background: #17172a;
+    text-align: left;
+    font-size: 13px;
+    padding: 6px 10px;
+}
+
+.cal-day-header {
+    text-align: center;
+    background: #17172a;
+    padding: 4px 2px;
+}
+
+.cal-day-number {
+    font-weight: 600;
+    color: #e5e5ff;
+    font-size: 12px;
+}
+
+.cal-day-weekday {
+    font-size: 10px;
+    color: #9ca3af;
+}
+
+/* левая колонка с комнатами */
+.cal-room-cell {
+    background: #141427;
+    width: 150px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+}
+
+.cal-room-number {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.cal-room-type {
+    font-size: 11px;
+    color: #a3a3c5;
+}
+
+/* каждая КЛЕТКА календаря */
+.cal-cell {
+    width: 52px;
+    height: 30px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+/* подпись брони внутри клетки (пока без баров) */
+.cal-booking-label {
+    font-size: 10px;
+    color: #f9fafb;
+    padding: 2px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==== ВЫХОДНЫЕ ДНИ ==== */
+
+
+
+/* ===== НОРМАЛЬНЫЕ ДНИ (БУДНИЕ) ===== */
+
+.cal-cell {
+    background: #131321; /* одинаковый цвет для всех будних */
+}
+
+/* ===== ВЫХОДНЫЕ ===== */
+
+.cal-weekend-cell {
+    background: #1a162b !important; /* мягкий фиолетовый тон */
+}
+
+/* ===== ШАПКА КАЛЕНДАРЯ ===== */
+
+.cal-day-header {
+    background: #17172a; /* будни */
+}
+
+.cal-weekend {
+    background: #221b38 !important; /* заголовок выходного столбца */
+}
+
+/* ===== БАРЫ БРОНИ ===== */
+
+.cal-bar-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+}
+
+
+/* сам бар: параллелограмм за счёт skewX */
+.cal-bar {
+    height: 26px;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+
+    /* форма-параллелограмм БЕЗ наклона текста */
+    border-radius: 999px;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+
+    padding: 0 14px;
+    overflow: hidden;
+
+    font-family: "Gilroy", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;          /* крупнее текст */
+    font-weight: 600;
+    color: #fff;
+}
+
+
+
+/* текст внутри — "распрямляем", чтобы не был кривым */
+.cal-bar-text {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* скругления для начала/конца бара */
+/* начало бара: половина ячейки справа */
+.cal-bar--start {
+    width: 50%;
+    margin-left: 50%;          /* сдвигаем вправо на половину ячейки */
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+/* середина — целая ячейка */
+.cal-bar--middle {
+    width: 100%;
+    margin-left: 0;
+}
+
+/* конец бара: половина ячейки слева */
+.cal-bar--end {
+    width: 50%;
+    margin-left: 0;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+
+.cal-cell--busy {
+    border-left-color: transparent;
+}
+
+/* Цвета по статусам */
+
+/* Ожидается (BOOKED / CONFIRMED) — белый бар */
+.cal-bar--expected {
+    background: #f9fafb;
+}
+
+.cal-bar--expected .cal-bar-text {
+    color: #111827;
+}
+
+/* Проживает (CHECKED_IN) — ярко-пурпурный */
+.cal-bar--active {
+    background: #c026d3;
+}
+
+.cal-bar--active .cal-bar-text {
+    color: #fdf2ff;
+}
+
+/* Выехал (CHECKED_OUT) — розовый */
+.cal-bar--checkedout {
+    background: #fb7185;
+}
+
+.cal-bar--checkedout .cal-bar-text {
+    color: #1f1025;
+}
+
+/* чуть уменьшим границы ячеек, чтобы бары выглядели цельнее */
+.cal-cell {
+    padding: 1px;
+    vertical-align: middle;
+}
+
+.cal-bar-flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    margin-right: 8px;
+    font-size: 12px;
+}
+
+
+.cal-bar-flag--due {
+    background: #facc15; /* жёлтый */
+    color: #111;
+}
+
+.cal-bar-flag--overpaid {
+    background: #22c55e; /* зелёный */
+    color: #fff;
+}
+
+
+/* ячейка календаря — чуть уменьшить padding, выровнять по вертикали */
+.cal-cell {
+    padding: 1px;
+    vertical-align: middle;
+}
+
+/* ячейки с бронированием */
+.cal-cell--busy {
+    position: relative;
+}
+
+/* убираем вертикальную границу между занятыми ячейками,
+   чтобы бар выглядел сплошным */
+.cal-cell--busy + .cal-cell--busy {
+    border-left-color: transparent;
+}
+
+/* контейнер для сетки календаря и слоя с барами */
+.calendar-grid-wrapper {
+    position: relative;
+}
+
+/* слой, поверх которого рисуются бары */
+#calendar-bars-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* чтобы клик сквозь слой шёл в бары, а не в фон */
+}
+
+/* глобальный бар-бронирование */
+
+.cal-bar-global {
+    position: absolute;
+    height: 30px;
+
+    background: #a020f0; /* базовый цвет — потом меняется классами */
+    border-radius: 999px;
+    /* форма-параллелограмм */
+    clip-path: polygon(0% 0, 100% 0, 100% 100%, 0 100%);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+
+    color: #fff;
+    font-family: "Gilroy", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: auto; /* чтобы бар был кликабельным */
+}
+
+.cal-bar-global-text {
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* цвета по статусам */
+
+.cal-bar-global.cal-bar--expected {
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.cal-bar-global.cal-bar--active {
+    background: #a020f0;
+    color: #f9fafb;
+}
+
+.cal-bar-global.cal-bar--checkedout {
+    background: #ff9ec9;
+    color: #111827;
+}
+
+/* иконки долга/переплаты через псевдоэлемент */
+
+.cal-bar-global.cal-bar--due::before,
+.cal-bar-global.cal-bar--overpaid::before {
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+.cal-bar-global.cal-bar--due::before {
+    content: "⚠";
+}
+
+.cal-bar-global.cal-bar--overpaid::before {
+    content: "✔";
+}
+
+
+</style>
+
+<div class="page-header">
+    <div>
+        <h1>Календарь комнат</h1>
+        <p class="page-subtitle">
+            Период: {{ start_date|date:"d.m.Y" }} – {{ end_date|date:"d.m.Y" }}
+        </p>
+    </div>
+    <div class="calendar-controls">
+        <form method="get" class="inline-form" id="cal-filter-form">
+            <div class="inline-form-row">
+                <div class="inline-field">
+                    <label>Тип номера</label>
+                    <select name="room_type" id="cal-room-type">
+                        <option value="">Все</option>
+                        {% for rt in room_types %}
+                            <option value="{{ rt.code }}"
+                                    {% if current_room_type == rt.code %}selected{% endif %}>
+                                {{ rt.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="inline-field">
+                    <label>Начало</label>
+                    <input type="date"
+                           name="start"
+                           id="cal-start-date"
+                           value="{{ start_date|date:'Y-m-d' }}">
+                </div>
+            </div>
+        </form>
+        <div class="calendar-nav">
+            <a href="?start={{ prev_start|date:'Y-m-d' }}{% if current_room_type %}&room_type={{ current_room_type }}{% endif %}"
+               class="btn-secondary">« Назад</a>
+            <a href="?start={{ today|date:'Y-m-d' }}{% if current_room_type %}&room_type={{ current_room_type }}{% endif %}"
+               class="btn-secondary">Сегодня</a>
+            <a href="?start={{ next_start|date:'Y-m-d' }}{% if current_room_type %}&room_type={{ current_room_type }}{% endif %}"
+               class="btn-secondary">Вперёд »</a>
+        </div>
+    </div>
+</div>
+
+<div class="card calendar-grid-wrapper">
+    <table class="cal-table">
+        <thead>
+        <tr>
+            <th class="cal-room-header">Комната</th>
+            {% for d in days %}
+                <th class="cal-day-header {% if d|date:'w' == '0' or d|date:'w' == '6' %}cal-weekend{% endif %}">
+                    <div class="cal-day-number">{{ d|date:"d" }}</div>
+                    <div class="cal-day-weekday">{{ d|date:"D" }}</div>
+                </th>
+            {% endfor %}
+
+        </tr>
+        </thead>
+        <tbody>
+        {% for row in room_rows %}
+            <tr>
+                <td class="cal-room-cell">
+                    <div class="cal-room-number">{{ row.room.number }}</div>
+                    <div class="cal-room-type">{{ row.room.room_type.name }}</div>
+                </td>
+                {% for cell in row.cells %}
+                    <td class="cal-cell
+                                {% if cell.date|date:'w' == '0' or cell.date|date:'w' == '6' %}cal-weekend-cell{% endif %}
+                                {% if cell.booking %} cal-cell--busy{% endif %}"
+                        data-room-id="{{ row.room.id }}"
+                        data-date="{{ cell.date|date:'Y-m-d' }}">
+
+                        {# Для JS отмечаем ТОЛЬКО ячейку заезда #}
+                        {% if cell.booking and cell.is_start %}
+                            <div class="cal-booking-start"
+                                data-booking-id="{{ cell.booking.id }}"
+                                data-room-id="{{ row.room.id }}"
+                                data-arrival="{{ cell.booking.arrival_date|date:'Y-m-d' }}"
+                                data-departure="{{ cell.booking.departure_date|date:'Y-m-d' }}"
+                                data-status="{{ cell.booking.status }}"
+                                data-guest="{{ cell.booking.guest.last_name }}{% if cell.booking.guest.first_name %} {{ cell.booking.guest.first_name }}{% endif %}"
+                                data-balance="{{ cell.booking.balance }}">
+                            </div>
+                        {% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div id="calendar-bars-layer"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('cal-filter-form');
+    const roomType = document.getElementById('cal-room-type');
+    const startDate = document.getElementById('cal-start-date');
+
+    if (roomType) {
+        roomType.addEventListener('change', function () {
+            form.submit();
+        });
+    }
+    if (startDate) {
+        startDate.addEventListener('change', function () {
+            form.submit();
+        });
+    }
+
+    // ============= РИСУЕМ БАРЫ БРОНИ =============
+    const barsLayer = document.getElementById('calendar-bars-layer');
+    if (!barsLayer) return;
+
+    const starts = document.querySelectorAll('.cal-booking-start');
+    const layerRect = barsLayer.getBoundingClientRect();
+
+    starts.forEach(function (el) {
+        const bookingId = el.dataset.bookingId;
+        const roomId = el.dataset.roomId;
+        const arrival = el.dataset.arrival;
+        const departure = el.dataset.departure;
+        const status = el.dataset.status;
+        const guest = el.dataset.guest;
+        const balance = parseFloat(el.dataset.balance || '0');
+
+        const startCell = el.closest('td.cal-cell');
+        const endCell = document.querySelector(
+            'td.cal-cell[data-room-id="' + roomId + '"][data-date="' + departure + '"]'
+        );
+
+        if (!startCell || !endCell) {
+            return;
+        }
+
+        const startRect = startCell.getBoundingClientRect();
+        const endRect = endCell.getBoundingClientRect();
+
+        // центр ячейки заезда и выезда
+        const startCenterX = startRect.left + startRect.width / 2;
+        const endCenterX = endRect.left + endRect.width / 2;
+
+        const top = startRect.top - layerRect.top + startRect.height / 2 - 15; // 30px высота бара
+        const left = startCenterX - layerRect.left;
+        const width = Math.max(30, (endCenterX - startCenterX) - 30);
+
+        const bar = document.createElement('div');
+        bar.classList.add('cal-bar-global');
+
+        if (status === 'BOOKED' || status === 'CONFIRMED') {
+            bar.classList.add('cal-bar--expected');
+        } else if (status === 'CHECKED_IN') {
+            bar.classList.add('cal-bar--active');
+        } else if (status === 'CHECKED_OUT') {
+            bar.classList.add('cal-bar--checkedout');
+        }
+
+        if (balance > 0.01) {
+            bar.classList.add('cal-bar--due');
+        } else if (balance < -0.01) {
+            bar.classList.add('cal-bar--overpaid');
+        }
+
+        bar.style.left = left + 'px';
+        bar.style.top = top + 'px';
+        bar.style.width = width + 'px';
+
+        bar.innerHTML = '<span class="cal-bar-global-text">' + guest + '</span>';
+
+        bar.addEventListener('click', function () {
+            window.location.href = '/bookings/' + bookingId + '/';
+        });
+
+        barsLayer.appendChild(bar);
+    });
+});
+</script>
+
+
+{% endblock %}

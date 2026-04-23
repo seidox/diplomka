@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Контакты — City Hotel{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="page-title-centered">Контакты</h1>
+    <p>Мы на связи 24/7. Свяжитесь с ресепшн, отделом корпоративных клиентов или приезжайте лично.</p>
+
+    <div class="contacts-grid">
+        <div class="contacts-card">
+            <h3>Ресепшн</h3>
+            <ul class="contact-list">
+                <li>Телефон: <a href="tel:+77010393131">+7 701 039 31 31</a></li>
+                <li>Email: <a href="mailto:reception@cityhotel.kz">reception@cityhotel.kz</a></li>
+            </ul>
+        </div>
+        <div class="contacts-card">
+            <h3>Корпоративные клиенты</h3>
+            <ul class="contact-list">
+                <li>Менеджер: Алия</li>
+                <li>Телефон: <a href="tel:+77010000000">+7 701 000 00 00</a></li>
+                <li>Email: <a href="mailto:corporate@cityhotel.kz">corporate@cityhotel.kz</a></li>
+            </ul>
+        </div>
+        <div class="contacts-card">
+            <h3>Соцсети</h3>
+            <ul class="contact-list">
+                <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://t.me/CityHotel" target="_blank" rel="noopener">Telegram</a></li>
+                <li><a href="https://wa.me/77770000000" target="_blank" rel="noopener">WhatsApp</a></li>
+            </ul>
+        </div>
+        <div class="contacts-card">
+            <h3>Адрес</h3>
+            <ul class="contact-list">
+                <li>Казахстан, г. Шымкент</li>
+                <li>ул. Республика, 4</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="contacts-map">
+        <div class="map-embed">
+            <iframe
+                src="https://www.google.com/maps?q=%D0%A8%D1%8B%D0%BC%D0%BA%D0%B5%D0%BD%D1%82,+%D1%83%D0%BB.+%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0,+4&output=embed"
+                width="100%"
+                height="360"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+{% endblock %}

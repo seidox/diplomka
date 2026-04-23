@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}City Hotel — тишина и комфорт в центре Шымкента{% endblock %}
+
+{% block content %}
+<section class="hero-immersive" style="background-image:url('{% static 'img/hero.jpg' %}');">
+    <div class="hero-immersive__inner">
+        <div class="hero-copy">
+            <h1 class="hero-title">City Hotel</h1>
+            <p class="hero-sub">Тишина и комфорт в центре Шымкента. Спокойный бутик‑отель с современными номерами и внимательным сервисом.</p>
+        </div>
+        <form class="hero-search" method="get" action="{% url 'booking:results' %}">
+            <div>
+                <label for="hero_check_in">Заезд</label>
+                <input id="hero_check_in" name="check_in" type="text" class="date-picker" placeholder="dd.mm.yy" autocomplete="off" value="{{ request.GET.check_in|default:'' }}">
+            </div>
+            <div>
+                <label for="hero_check_out">Выезд</label>
+                <input id="hero_check_out" name="check_out" type="text" class="date-picker" placeholder="dd.mm.yy" autocomplete="off" value="{{ request.GET.check_out|default:'' }}">
+            </div>
+            <div class="guest-picker" data-guest-picker>
+                <label>Гостей</label>
+                <button
+                    id="hero_guests_trigger"
+                    type="button"
+                    class="guest-picker__trigger"
+                    data-guest-trigger
+                    aria-expanded="false">
+                    <span data-guest-trigger-value>{{ request.GET.guests|default:'1' }}</span>
+                </button>
+                <input id="hero_guests" name="guests" type="hidden" value="{{ request.GET.guests|default:'1' }}">
+                <div class="guest-picker__panel" data-guest-panel hidden>
+                    <span class="guest-picker__label">Взрослые</span>
+                    <button type="button" class="guest-picker__btn" data-guest-dec>-</button>
+                    <span class="guest-picker__value" data-guest-value>{{ request.GET.guests|default:'1' }}</span>
+                    <button type="button" class="guest-picker__btn" data-guest-inc>+</button>
+                </div>
+            </div>
+            <div class="hero-search__submit">
+                <button type="submit" class="btn--primary">Найти номер</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="section home-rooms">
+    <div class="home-section-head">
+        <span class="home-section-line"></span>
+        <h2>Номера</h2>
+        <span class="home-section-line"></span>
+    </div>
+    <p class="home-section-subtitle">Уютные и современные номера на любой вкус</p>
+
+    <div class="rooms-grid rooms-grid-home">
+        {% for room in room_types %}
+            <a href="{% url 'public:room_detail' room.slug %}" class="room-card-link room-card-link--home" id="room-{{ room.slug }}">
+                <article class="room-card room-card--home">
+                    <div class="room-card__name">{{ room.name|upper }}</div>
+                    {% if forloop.counter == 2 or room.slug == 'deluxe' or room.slug == 'delux' or room.name == 'Делюкс' %}
+                        <div class="room-card-image room-card-image--deluxe">
+                            <img class="room-card-image-img room-card-image-img--deluxe" src="{% if room.main_image %}{{ room.main_image.url }}{% else %}{% static 'img/hero.jpg' %}{% endif %}" alt="{{ room.name }}">
+                        </div>
+                    {% else %}
+                        <div class="room-card-image">
+                            <img class="room-card-image-img" src="{% if room.main_image %}{{ room.main_image.url }}{% else %}{% static 'img/hero.jpg' %}{% endif %}" alt="{{ room.name }}">
+                        </div>
+                    {% endif %}
+                    <div class="room-card-body room-card-body--home">
+                        <p class="room-card-title">{{ room.name|upper }}</p>
+                        <p class="room-meta">До {{ room.max_guests }} гостей | {{ room.area_sqm|default:'—' }} м²</p>
+                        <span class="btn--primary room-card-btn">Подробнее</span>
+                    </div>
+                </article>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section home-lifestyle">
+    <div class="home-lifestyle__inner">
+        <div class="lifestyle-grid">
+            <article class="lifestyle-card">
+                <h3 class="lifestyle-title">Культура</h3>
+                <img src="{% static 'img/sections/culture.jpeg' %}" alt="Культура рядом с отелем">
+                <p>Через дорогу начинается Арбат — одна из самых живописных улиц города. Рядом расположены торговые центры, парки, театры и другие знаковые локации.</p>
+            </article>
+            <article class="lifestyle-card">
+                <h3 class="lifestyle-title">Еда</h3>
+                <img src="{% static 'img/sections/food.jpeg' %}" alt="Кафе и рестораны рядом">
+                <p>В непосредственной близости от отеля находятся кофейни и рестораны различного формата, что позволяет удобно планировать встречи, отдых и деловые ужины, дополняя комфорт проживания.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="contacts-section" id="contacts">
+    <div class="contacts-inner">
+        <h2 class="page-title-centered">Контакты</h2>
+        <div class="contacts-layout">
+            <div class="contacts-col contacts-col--left">
+                <div class="contacts-item">
+                    <h3>Телефон</h3>
+                    <p><a href="tel:+77010393131">+7 701 039 31 31</a></p>
+                    <p><a href="tel:+77252393131">+7 7252 39 31 31</a></p>
+                </div>
+                <div class="contacts-item contacts-item--line">
+                    <h3>Email</h3>
+                    <p><a href="mailto:reception@cityhotel.kz">reception@cityhotel.kz</a></p>
+                </div>
+            </div>
+
+            <div class="contacts-col contacts-col--right">
+                <div class="contacts-item">
+                    <div class="contacts-item__top">
+                        <h3>Социальные сети</h3>
+                        <div class="social-icons" aria-label="Социальные сети City Hotel">
+                            <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                                <img src="{% static 'img/social/instagram.png' %}" alt="Instagram">
+                            </a>
+                            <a href="https://t.me/CityHotel" target="_blank" rel="noopener" aria-label="Telegram">
+                                <img src="{% static 'img/social/telegram.png' %}" alt="Telegram">
+                            </a>
+                            <a href="https://wa.me/77770000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                <img src="{% static 'img/social/whatsapp.png' %}" alt="WhatsApp">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contacts-item contacts-item--line">
+                    <h3>Адрес</h3>
+                    <p>Казахстан, г. Шымкент</p>
+                    <p>ул. Республика, 4</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="contacts-map">
+        <iframe
+            src="https://www.google.com/maps?q=%D0%A8%D1%8B%D0%BC%D0%BA%D0%B5%D0%BD%D1%82,+%D1%83%D0%BB.+%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0,+4&output=embed"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+{% endblock %}

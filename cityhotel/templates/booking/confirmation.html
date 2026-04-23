@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Подтверждение брони{% endblock %}
+
+{% block content %}
+<div class="booking-confirmation" style="max-width:600px; margin:0 auto; padding:20px 0;">
+    <h1>Успешно! Бронирование оформлено</h1>
+
+    <p>Данные о бронировании сохранены и отправлены в PMS.</p>
+
+    {% if booking %}
+        <div style="margin-top:20px; padding:16px; border-radius:12px; background:#f5f7fb;">
+            <p style="margin:0 0 8px;">
+                Номер брони: <strong>#{{ booking.id }}</strong>
+            </p>
+
+            {% if booking.room_type %}
+                <p style="margin:0 0 4px;">
+                    Тип номера: <strong>{{ booking.room_type.name }}</strong>
+                </p>
+            {% endif %}
+
+            {% if booking.room_number %}
+                <p style="margin:0 0 4px;">
+                    Комната: <strong>{{ booking.room_number }}</strong>
+                </p>
+            {% endif %}
+
+            {% if booking.check_in and booking.check_out %}
+                <p style="margin:0 0 4px;">
+                    Даты проживания:
+                    <strong>{{ booking.check_in }} — {{ booking.check_out }}</strong>
+                </p>
+            {% endif %}
+
+            {% if booking.guests %}
+                <p style="margin:0 0 4px;">
+                    Гостей: <strong>{{ booking.guests }}</strong>
+                </p>
+            {% endif %}
+
+            {% if booking.total_price %}
+                <p style="margin:0 0 4px;">
+                    Стоимость:
+                    <strong>{{ booking.total_price }} {{ booking.currency }}</strong>
+                </p>
+            {% endif %}
+
+            {% if booking.guest_name %}
+                <p style="margin:12px 0 0; font-size:14px; opacity:0.8;">
+                    Гость: {{ booking.guest_name }}
+                    {% if booking.phone %} · Телефон: {{ booking.phone }}{% endif %}
+                    {% if booking.email %} · E-mail: {{ booking.email }}{% endif %}
+                </p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <p style="margin-top:20px;">
+        Мы свяжемся с вами при необходимости.
+    </p>
+
+
+    <p style="margin-top:16px;">
+        <a href="{% url 'public:home' %}">Вернуться на главную</a> ·
+        <a href="{% url 'public:rooms' %}">Посмотреть все номера</a>
+    </p>
+</div>
+{% endblock %}

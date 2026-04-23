@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ room.name }}{% endblock %}
+
+{% block content %}
+<div class="room-detail-page">
+    <h1>{{ room.name }}</h1>
+
+    {% if room.main_image %}
+        <img src="{{ room.main_image.url }}" alt="{{ room.name }}"
+             style="max-width:600px; width:100%; border-radius:16px; margin-bottom:20px;">
+    {% endif %}
+
+    <p>{{ room.description }}</p>
+
+    <ul>
+        <li>Площадь: {{ room.area_sqm }} м²</li>
+        <li>Максимум гостей: {{ room.max_guests }}</li>
+        <li>Тип кровати: {{ room.get_bed_type_display }}</li>
+        {% if room.has_air_conditioning %}<li>Кондиционер</li>{% endif %}
+        {% if room.has_workspace %}<li>Рабочее место</li>{% endif %}
+        {% if room.has_city_view %}<li>Вид на город</li>{% endif %}
+        {% if room.has_balcony %}<li>Балкон</li>{% endif %}
+        {% if room.family_friendly %}<li>Подходит для семей</li>{% endif %}
+    </ul>
+
+    <p>
+        <a href="{% url 'public:rooms' %}#room-{{ room.slug }}">Вернуться ко всем номерам</a>
+    </p>
+</div>
+{% endblock %}

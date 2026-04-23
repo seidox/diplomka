@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <h2 class="mb-4">Профиль пользователя</h2>
+
+    <div class="card p-4 shadow-sm">
+
+        <h4>Личные данные</h4>
+        <p><strong>Имя:</strong> {{ user.first_name }}</p>
+        <p><strong>Фамилия:</strong> {{ user.last_name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Телефон:</strong> {{ user.profile.phone }}</p>
+
+        {% if not user.profile.email_confirmed %}
+            <div class="alert alert-warning mt-3">
+                Email не подтвержден. Проверьте почту или <a href="{% url 'accounts:resend_confirmation' %}">отправьте код повторно</a>.
+            </div>
+        {% endif %}
+
+        <hr>
+
+        <div class="mb-3">
+            <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary">Сменить пароль</a>
+        </div>
+
+        {% if role == 'ADMIN' %}
+            <h4>Админ-доступ к бронированиям</h4>
+            <a href="{% url 'accounts:admin_bookings' %}" class="btn btn-primary mt-2">
+                Перейти к списку бронирований
+            </a>
+        {% else %}
+            <h4>Мои бронирования</h4>
+            <a href="{% url 'accounts:my_bookings' %}" class="btn btn-primary mt-2">
+                Смотреть мои брони
+            </a>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

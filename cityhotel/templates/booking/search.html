@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Бронирование номера{% endblock %}
+
+{% block content %}
+<section class="page-hero booking-hero">
+    <div class="page-hero__text">
+        <p class="eyebrow">City Hotel · Шымкент</p>
+        <h1>Подберите номер для вашего заезда</h1>
+        <p class="sub">
+            Выберите даты и количество гостей — покажем доступные категории с актуальными ценами.
+        </p>
+    </div>
+    <div class="page-hero__card">
+        <div class="card-header">
+            <div>
+                <p class="eyebrow">Бронирование</p>
+                <h3>Параметры поиска</h3>
+            </div>
+        </div>
+        <form method="get" action="{% url 'booking:results' %}" class="booking-table" id="booking-form">
+            {{ form.non_field_errors }}
+            <div class="booking-table__labels">
+                <span>Заезд</span>
+                <span>Выезд</span>
+                <span>Гостей</span>
+            </div>
+            <div class="booking-table__fields">
+                {{ form.check_in }}
+                {{ form.check_out }}
+                {{ form.guests }}
+            </div>
+            <div class="booking-table__actions">
+                <button type="submit" class="btn--primary w-100">Показать номера</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="tips tips--premium">
+    <div class="tip-card">
+        <h4>Удобное расположение</h4>
+        <p>Центр города, рядом бизнес-кварталы и ключевые достопримечательности.</p>
+    </div>
+    <div class="tip-card">
+        <h4>Завтрак включён</h4>
+        <p>Каждая категория включает завтрак и быстрый Wi‑Fi без доплат.</p>
+    </div>
+    <div class="tip-card">
+        <h4>Поддержка 24/7</h4>
+        <p>Ресепшн и команда бронирования доступны круглосуточно.</p>
+    </div>
+</section>
+{% endblock %}

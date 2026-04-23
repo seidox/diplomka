@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}City Hotel{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ui.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="{% static 'css/flatpickr-custom.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a href="{% url 'public:home' %}" class="logo">
+            <img class="logo-image" src="{% static 'img/branding/logo.png' %}" alt="City Hotel logo">
+        </a>
+        <nav class="main-nav">
+            <a href="{% url 'public:home' %}">Главная</a>
+            <a href="{% url 'public:rooms' %}">Номера</a>
+            <a href="{% url 'public:halls' %}">Конференц‑залы</a>
+            <a href="{% url 'public:home' %}#contacts">Контакты</a>
+        </nav>
+
+        <div class="nav-right">
+            <a href="{% url 'booking:search' %}" class="nav-cta">Забронировать</a>
+            {% if user.is_authenticated %}
+                {% if user.profile.role == 'ADMIN' %}
+                    <a href="{% url 'accounts:admin_bookings' %}" class="btn--ghost nav-auth">
+                        Управление
+                    </a>
+                {% else %}
+                    <a href="{% url 'accounts:profile' %}" class="btn--ghost nav-auth">
+                        Кабинет
+                    </a>
+                {% endif %}
+                <a href="{% url 'accounts:logout' %}" class="nav-auth">Выйти</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="nav-auth">Вход</a>
+                <a href="{% url 'accounts:register' %}" class="nav-auth nav-auth--accent">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+{% with current=request.resolver_match.url_name|default:'' %}
+{% if current != 'login' and current != 'register' and current != 'halls' and current != 'search' and current != 'home' and current != 'rooms' %}
+    <div class="booking-bar">
+        <form class="booking-bar__form searchbar" method="get" action="{% url 'booking:results' %}">
+            <div class="booking-bar__field">
+                <label for="check_in">Заезд</label>
+                <input id="check_in" name="check_in" type="text" class="date-picker" placeholder="dd.mm.yy" autocomplete="off" value="{{ request.GET.check_in|default:'' }}">
+            </div>
+            <div class="booking-bar__field">
+                <label for="check_out">Выезд</label>
+                <input id="check_out" name="check_out" type="text" class="date-picker" placeholder="dd.mm.yy" autocomplete="off" value="{{ request.GET.check_out|default:'' }}">
+            </div>
+            <div class="booking-bar__field">
+                <label for="guests">Гостей</label>
+                <input id="guests" name="guests" type="number" min="1" max="4" value="{{ request.GET.guests|default:'1' }}">
+            </div>
+            <button type="submit" class="btn--primary booking-bar__submit">Найти номера</button>
+        </form>
+    </div>
+{% endif %}
+{% endwith %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer" id="contacts">
+    <div class="footer-inner">
+        <p>© City Hotel, {% now "Y" %}</p>
+        <p>Шымкент, Казахстан</p>
+    </div>
+</footer>
+
+<div id="ai-assistant-root"></div>
+<div id="csrf-token-container" hidden>{% csrf_token %}</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+<script src="{% static 'js/datepickers.js' %}"></script>
+<script src="{% static 'js/guests_picker.js' %}"></script>
+<script src="{% static 'js/ai_concierge.js' %}"></script>
+</body>
+</html>

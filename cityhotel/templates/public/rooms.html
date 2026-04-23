@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Номера — City Hotel{% endblock %}
+
+{% block content %}
+<h1 class="page-title-centered">Номера</h1>
+
+<div class="rooms-grid rooms-grid-catalog">
+    {% for room in room_types %}
+        {% with room_slug=room.slug|lower room_name=room.name|lower %}
+        <a href="{% url 'public:room_detail' room.slug %}"
+           class="room-card-link rooms-catalog-card{% if room_name == 'люкс' or room_slug == 'lux' %} rooms-catalog-card--lux{% endif %}"
+           id="room-{{ room.slug }}">
+            <div class="room-card">
+                <div class="room-card__name">{{ room.name }}</div>
+                {% if room.main_image %}
+                    <div class="room-card-image"
+                        style="background-image:url('{{ room.main_image.url }}');">
+                    </div>
+                {% endif %}
+
+                <div class="room-card-body">
+                    {% if room.short_description %}
+                        <p>{{ room.short_description }}</p>
+                    {% endif %}
+                    <p class="room-meta">До {{ room.max_guests }} гостей · {{ room.area_sqm|default:"—" }} м²</p>
+                </div>
+            </div>
+        </a>
+        {% endwith %}
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'pms/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Изменение платежа</h1>
+        <p class="page-subtitle">
+            Бронирование №{{ booking.id }},
+            {% if booking.room %}
+                {{ booking.room.room_type.name }} №{{ booking.room.number }}
+            {% else %}
+                {{ booking.room_type.name }}
+            {% endif %}
+            — {{ booking.guest.last_name }} {{ booking.guest.first_name }}
+        </p>
+    </div>
+</div>
+
+<div class="form-card">
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+            <div class="form-section">
+                <h2 class="section-subtitle">Параметры платежа</h2>
+
+                <div class="form-group">
+                    <label>Метод оплаты</label>
+                    <div class="form-input-wrapper">
+                        {{ form.method }}
+                        {% if form.method.errors %}
+                            <div class="form-errors">
+                                {{ form.method.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Сумма</label>
+                    <div class="form-input-wrapper">
+                        {{ form.amount }}
+                        {% if form.amount.errors %}
+                            <div class="form-errors">
+                                {{ form.amount.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <div class="form-input-wrapper">
+                        {{ form.comment }}
+                        {% if form.comment.errors %}
+                            <div class="form-errors">
+                                {{ form.comment.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="section-subtitle">Информация</h2>
+                <p class="page-subtitle" style="margin-bottom: 10px;">
+                    Создан: {{ payment.created_at|date:"d.m.Y H:i" }}
+                </p>
+                <p class="page-subtitle">
+                    Текущий статус:
+                    {% if payment.is_canceled %}
+                        аннулирован
+                    {% else %}
+                        активен
+                    {% endif %}
+                </p>
+                <p class="page-subtitle">
+                    Текущий метод: {{ payment.get_method_display }}
+                </p>
+            </div>
+        </div>
+
+        <div class="detail-actions" style="margin-top: 16px;">
+            <button type="submit" class="btn-primary">
+                Сохранить изменения
+            </button>
+
+            <a href="{% url 'pms:payment_cancel' payment.id %}"
+               class="btn-secondary btn-danger">
+                Аннулировать платеж
+            </a>
+
+            <a href="{% url 'pms:booking_detail' booking.id %}"
+               class="btn-secondary">
+                Назад к бронированию
+            </a>
+        </div>
+    </form>
+</div>
+
+
+{% endblock %}

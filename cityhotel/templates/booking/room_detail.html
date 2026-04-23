@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ room_type.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 900px;">
+    <h1 class="mb-3">{{ room_type.name }}</h1>
+
+    {% if room_type.short_description %}
+        <p class="lead">{{ room_type.short_description }}</p>
+    {% endif %}
+
+    {% if room_type.description %}
+        <div class="mb-3">{{ room_type.description|linebreaks }}</div>
+    {% endif %}
+
+    {% if pricing %}
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Доступно на выбранные даты</h5>
+                <p class="card-text mb-2">
+                    Заезд: {{ form.cleaned_data.check_in }} · Выезд: {{ form.cleaned_data.check_out }}<br>
+                    Гостей: {{ form.cleaned_data.guests }}<br>
+                    Цена за ночь: {{ pricing.price_per_night }} {{ pricing.currency }}<br>
+                    Итого за {{ pricing.nights }} ночей: {{ pricing.total_price }} {{ pricing.currency }}
+                </p>
+                <a class="btn btn-primary" href="{% url 'booking:book_room' room_type.slug %}?check_in={{ form.cleaned_data.check_in|date:'Y-m-d' }}&check_out={{ form.cleaned_data.check_out|date:'Y-m-d' }}&guests={{ form.cleaned_data.guests }}">
+                    Забронировать
+                </a>
+            </div>
+        </div>
+    {% else %}
+        <p>Укажите даты, чтобы увидеть цену и возможность брони.</p>
+    {% endif %}
+
+    <div class="mt-4">
+        <h3>Изменить параметры поиска</h3>
+        <form method="get" action="{% url 'booking:results' %}">
+            {{ form.non_field_errors }}
+            <div>
+                <label>Дата заезда</label><br>
+                {{ form.check_in }}
+            </div>
+            <div>
+                <label>Дата выезда</label><br>
+                {{ form.check_out }}
+            </div>
+            <div>
+                <label>Гостей</label><br>
+                {{ form.guests }}
+            </div>
+            <button type="submit" class="btn btn-outline-primary mt-2">Показать доступные номера</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

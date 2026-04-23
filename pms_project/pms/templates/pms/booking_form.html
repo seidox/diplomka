@@ -1,0 +1,64 @@
+{% extends 'pms/base.html' %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post" class="form-card">
+    {% csrf_token %}
+
+    <div class="form-grid">
+        <div class="form-section">
+            <h2>Гость</h2>
+            <label>Имя
+                {{ form.first_name }}
+            </label>
+            <label>Фамилия
+                {{ form.last_name }}
+            </label>
+            <label>Телефон
+                {{ form.phone }}
+            </label>
+            <label>Email
+                {{ form.email }}
+            </label>
+        </div>
+
+        <div class="form-section">
+            <h2>Бронирование</h2>
+            <label>Тип номера
+                {{ form.room_type }}
+            </label>
+            <label>Комната (опционально)
+                {{ form.room }}
+            </label>
+            <label>Дата заезда
+                {{ form.arrival_date }}
+            </label>
+            <label>Дата выезда
+                {{ form.departure_date }}
+            </label>
+            <label>Гостей
+                {{ form.guests_count }}
+            </label>
+            <label>Источник
+                {{ form.source }}
+            </label>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2>Комментарий</h2>
+        {{ form.note }}
+    </div>
+
+    {% if form.non_field_errors %}
+        <div class="form-errors">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <div style="margin-top: 16px;">
+        <button type="submit" class="btn-primary">Сохранить</button>
+        <a href="{% url 'pms:bookings_list' %}" class="btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

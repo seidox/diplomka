@@ -1,0 +1,38 @@
+{% extends "pms/base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Добавить платеж</h1>
+    <p class="page-subtitle">
+        Бронирование №{{ booking.id }},
+        {{ booking.guest.last_name }} {{ booking.guest.first_name }}
+    </p>
+</div>
+
+<div class="form-card">
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Метод оплаты</label>
+            <div class="form-input-wrapper">
+                {{ form.method }}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Сумма</label>
+            <div class="form-input-wrapper">
+                {{ form.amount }}
+            </div>
+        </div>
+
+        <div class="detail-actions" style="margin-top: 20px;">
+            <button class="btn-primary">Добавить платеж</button>
+            <a href="{% url 'pms:booking_detail' booking.id %}" class="btn-secondary">Назад</a>
+        </div>
+    </form>
+</div>
+
+
+{% endblock %}

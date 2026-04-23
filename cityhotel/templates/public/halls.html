@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Конференц-залы — City Hotel{% endblock %}
+
+{% block content %}
+<section class="section halls-page">
+    <h1 class="halls-title page-title-centered">Конференц-залы</h1>
+
+    <div class="rooms-grid halls-grid">
+        {% for hall in halls %}
+            <article class="room-card">
+                <div class="room-card__name">{{ hall.name }}</div>
+                {% if hall.main_image %}
+                    <div class="room-card-image" style="background-image:url('{{ hall.main_image.url }}');"></div>
+                {% else %}
+                    <div class="room-card-image" style="background-image:url('{% static 'img/halls/meeting-room.jpeg' %}');"></div>
+                {% endif %}
+                <div class="room-card-body">
+                    {% if hall.short_description %}
+                        <p>{{ hall.short_description }}</p>
+                    {% endif %}
+                    <p class="room-meta">
+                        {% if hall.capacity_theatre %}
+                            До {{ hall.capacity_theatre }} посадочных мест
+                        {% elif hall.capacity_classroom %}
+                            До {{ hall.capacity_classroom }} посадочных мест
+                        {% elif hall.capacity_u_shape %}
+                            До {{ hall.capacity_u_shape }} посадочных мест
+                        {% else %}
+                            Пространство для встреч и мероприятий
+                        {% endif %}
+                    </p>
+                </div>
+            </article>
+        {% empty %}
+            <p>Список залов скоро появится.</p>
+        {% endfor %}
+    </div>
+
+    <div class="halls-intro-grid">
+        <div>
+            <h2>Для встреч, тренингов и мероприятий</h2>
+            <p>
+                Современное пространство для деловых встреч, тренингов и корпоративных мероприятий в центре Шымкента.
+            </p>
+        </div>
+        <ul class="halls-facts">
+            <li><strong>Вместимость:</strong> до 70 посадочных мест</li>
+            <li><strong>Оснащение:</strong> экран, проектор, флипчарт</li>
+            <li><strong>Питание:</strong> по запросу организуем кофе-брейки, комплексные обеды и ужины</li>
+            <li><strong>Поддержка:</strong> помощь администратора, варианты рассадки</li>
+        </ul>
+    </div>
+
+    <div class="halls-cta">
+        <div>
+            <h2>Нужна аренда зала?</h2>
+            <p>Напишите нам, поможем выбрать формат и подготовим пространство под ваше мероприятие.</p>
+        </div>
+        <a class="btn--primary" href="https://wa.me/77010394242" target="_blank" rel="noopener">Связаться</a>
+    </div>
+
+    <h2 class="halls-gallery-title">Галерея</h2>
+    <div class="halls-gallery halls-gallery--strip">
+        <img src="{% static 'img/halls/gallery-1.jpeg' %}" alt="Конференц-зал City Hotel 1" loading="lazy" decoding="async">
+        <img src="{% static 'img/halls/gallery-2.jpeg' %}" alt="Конференц-зал City Hotel 2" loading="lazy" decoding="async">
+        <img src="{% static 'img/halls/gallery-3.jpeg' %}" alt="Конференц-зал City Hotel 3" loading="lazy" decoding="async">
+        <img src="{% static 'img/halls/gallery-4.jpeg' %}" alt="Конференц-зал City Hotel 4" loading="lazy" decoding="async">
+        <img src="{% static 'img/halls/gallery-5.jpeg' %}" alt="Конференц-зал City Hotel 5" loading="lazy" decoding="async">
+    </div>
+</section>
+{% endblock %}

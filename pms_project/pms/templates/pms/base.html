@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>PMS — City Hotel</title>
+    <link rel="stylesheet" href="{% static 'pms/style.css' %}">
+
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-mark">CH</span>
+            <span class="logo-text">City Hotel PMS</span>
+        </div>
+        <nav class="menu">
+            <a href="{% url 'pms:calendar' %}" class="menu-item">Календарь</a>
+            <a href="{% url 'pms:inhouse' %}" class="menu-item">Проживающие</a>
+            <a href="{% url 'pms:arrivals' %}" class="menu-item">Приезды</a>
+            <a href="{% url 'pms:departures' %}" class="menu-item">Отъезды</a>
+            <a href="{% url 'pms:bookings_list' %}" class="menu-item">Бронирования</a>
+            <a href="{% url 'pms:payments' %}" class="menu-item">Отчёт о платежах</a>
+        </nav>
+
+    </aside>
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>
+
+<style>
+    /* ==== КРАСИВЫЕ INPUT’Ы ==== */
+
+.input-select, .input-text {
+    width: 100%;
+    padding: 12px 14px;
+    background: #15151f;
+    border: 1px solid #2b2b3d;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #e7e7f7;
+    font-family: "Gilroy", sans-serif;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-select:hover,
+.input-text:hover {
+    border-color: #5e45ff;
+}
+
+.input-select:focus,
+.input-text:focus {
+    border-color: #8b6fff;
+    box-shadow: 0 0 6px rgba(140, 100, 255, 0.5);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-input-wrapper {
+    margin-top: 6px;
+}
+
+.styled-form label {
+    font-weight: 600;
+    color: #babaf5;
+    font-size: 14px;
+}
+
+</style>

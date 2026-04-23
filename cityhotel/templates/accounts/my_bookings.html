@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Мои бронирования{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 900px;">
+    <h2 class="mb-4 text-center">Мои бронирования</h2>
+
+    {% if bookings %}
+        {% for b in bookings %}
+            <div class="card mb-4 shadow-sm" style="border-radius: 12px;">
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Бронирование №{{ b.id }}
+                    </h5>
+
+                    <p class="card-text mb-2">
+                        <strong>Тип номера:</strong> {{ b.room_type.name }}
+                    </p>
+
+                    <p class="card-text mb-2">
+                        <strong>Даты проживания:</strong>
+                        {{ b.check_in|date:"d E Y" }} — {{ b.check_out|date:"d E Y" }}
+                    </p>
+
+                    <p class="card-text mb-2">
+                        <strong>Гостей:</strong> {{ b.guests }}
+                    </p>
+
+                    <p class="card-text mb-2">
+                        <strong>Статус:</strong>
+                        <span class="badge 
+                            {% if b.status == 'CONFIRMED' %}
+                                bg-success
+                            {% elif b.status == 'BOOKED' %}
+                                bg-primary
+                            {% elif b.status == 'CANCELLED' %}
+                                bg-danger
+                            {% else %}
+                                bg-secondary
+                            {% endif %}
+                        ">
+                            {{ b.get_status_display }}
+                        </span>
+                    </p>
+
+                    <p class="card-text mb-2">
+                        <strong>Сумма:</strong> {{ b.total_price }} ₸
+                    </p>
+
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info text-center">
+            У вас пока нет бронирований.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+

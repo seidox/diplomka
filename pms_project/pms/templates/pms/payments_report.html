@@ -1,0 +1,47 @@
+{% extends 'pms/base.html' %}
+{% block content %}
+<h1>Отчёт по платежам ({{ start_date|date:"d.m.Y" }} – {{ today|date:"d.m.Y" }})</h1>
+
+<div class="summary-cards">
+    <div class="summary-card">
+        <div class="label">Наличные</div>
+        <div class="value">{{ summary.CASH|default:'0' }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="label">Карта</div>
+        <div class="value">{{ summary.CARD|default:'0' }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="label">Онлайн</div>
+        <div class="value">{{ summary.ONLINE|default:'0' }}</div>
+    </div>
+</div>
+
+<h2>Список платежей</h2>
+<table class="data-table">
+    <thead>
+    <tr>
+        <th>Дата</th>
+        <th>Бронь</th>
+        <th>Комната</th>
+        <th>Гость</th>
+        <th>Сумма</th>
+        <th>Способ</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for p in payments %}
+        <tr>
+            <td>{{ p.created_at|date:"d.m.Y H:i" }}</td>
+            <td>#{{ p.booking.id }}</td>
+            <td>{% if p.booking.room %}{{ p.booking.room.number }}{% else %}-{% endif %}</td>
+            <td>{{ p.booking.guest.first_name }} {{ p.booking.guest.last_name }}</td>
+            <td>{{ p.amount }}</td>
+            <td>{{ p.get_method_display }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6">Платежей нет.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

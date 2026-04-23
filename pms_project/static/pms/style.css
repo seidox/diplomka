@@ -1,0 +1,770 @@
+/* ===== БАЗА ===== */
+
+body {
+    margin: 0;
+    font-family: "Gilroy", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0f1016;
+    color: #f5f5f5;
+}
+
+/* ===== ЛЕЙАУТ И САЙДБАР ===== */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #131322;
+    padding: 20px;
+    box-sizing: border-box;
+    border-right: 1px solid #26263a;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    margin-right: 10px;
+}
+
+.logo-text {
+    font-weight: 600;
+    font-size: 14px;
+    color: #e5e5ff;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #e5e5ff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.menu-item:hover {
+    background: rgba(124, 58, 237, 0.25);
+    transform: translateX(2px);
+}
+
+.content {
+    flex: 1;
+    padding: 20px 32px;
+    box-sizing: border-box;
+}
+
+/* ===== ТИПОГРАФИКА ===== */
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 22px;
+}
+
+h2 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+/* ===== ТАБЛИЦЫ (СПИСКИ, ОБЫЧНЫЙ КАЛЕНДАРЬ) ===== */
+
+.data-table,
+.calendar-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: #161628;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.data-table th,
+.data-table td,
+.calendar-table th,
+.calendar-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #26263a;
+    font-size: 13px;
+}
+
+.data-table th,
+.calendar-table th {
+    background: #1d1d33;
+    text-align: left;
+    font-weight: 500;
+    color: #c4c4ff;
+}
+
+.data-table tr:nth-child(even),
+.calendar-table tr:nth-child(even) {
+    background: #141427;
+}
+
+/* ячейки с информацией о комнате в обычных таблицах */
+
+.room-cell {
+    font-weight: 600;
+}
+
+.room-type {
+    font-size: 11px;
+    color: #a3a3c5;
+}
+
+/* бейджик для небольших отметок о брони (если нужен в списках) */
+.booking-badge {
+    display: inline-block;
+    background: rgba(124, 58, 237, 0.25);
+    color: #f5f5ff;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    margin: 2px 0;
+}
+
+/* ===== КАРТОЧКИ СУММ (ПЛАТЕЖИ) ===== */
+
+.summary-cards {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.summary-card {
+    background: #161628;
+    border-radius: 12px;
+    padding: 12px 14px;
+    min-width: 150px;
+}
+
+.summary-card .label {
+    font-size: 12px;
+    color: #a3a3c5;
+    margin-bottom: 4px;
+}
+
+.summary-card .value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #e5e5ff;
+}
+
+/* ===== КНОПКИ ===== */
+
+.btn-primary {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #26263a;
+    color: #e5e5ff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+.btn-danger {
+    background: #3f1f1f !important;
+}
+
+/* ===== ФОРМЫ ===== */
+
+.form-card {
+    background: #161628;
+    padding: 16px;
+    border-radius: 12px;
+    max-width: 900px;
+}
+
+.form-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.form-section {
+    flex: 1;
+    min-width: 260px;
+}
+
+.form-section h2 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.form-section label {
+    display: block;
+    font-size: 12px;
+    color: #c4c4ff;
+    margin-bottom: 8px;
+}
+
+.form-section input,
+.form-section select,
+.form-section textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 2px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid #26263a;
+    background: #0f1016;
+    color: #f5f5f5;
+    font-size: 13px;
+}
+
+.form-errors {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    background: #3f1f1f;
+    color: #ffcdd2;
+    font-size: 13px;
+}
+
+/* ===== ХЕДЕР СТРАНИЦЫ + КАРТОЧКИ ===== */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.page-header h1 {
+    margin: 0;
+}
+
+.page-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #a3a3c5;
+}
+
+.card {
+    background: #161628;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 16px;
+}
+
+/* ===== ДЕТАЛИ БРОНИ ===== */
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 900px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.section-title {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.section-subtitle {
+    font-size: 14px;
+    margin: 12px 0 8px;
+    color: #c4c4ff;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.detail-item .label {
+    display: block;
+    font-size: 11px;
+    color: #a3a3c5;
+    margin-bottom: 2px;
+}
+
+.detail-item .value {
+    font-size: 14px;
+    color: #f5f5ff;
+}
+
+.detail-note {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #26263a;
+}
+
+.detail-note .label {
+    font-size: 11px;
+    color: #a3a3c5;
+}
+
+.detail-note p {
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.detail-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ===== СТАТУСЫ БРОНИ ===== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* цвета статусов */
+.status-BOOKED,
+.status-CONFIRMED {
+    background: rgba(52, 211, 153, 0.12);
+    color: #6ee7b7;
+}
+
+.status-CHECKED_IN {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+}
+
+.status-CHECKED_OUT {
+    background: rgba(148, 163, 184, 0.2);
+    color: #e5e7eb;
+}
+
+.status-CANCELLED,
+.status-NO_SHOW {
+    background: rgba(248, 113, 113, 0.16);
+    color: #fecaca;
+}
+
+/* ссылки-экшены в таблицах */
+
+.actions-cell .link-small {
+    display: inline-block;
+    font-size: 11px;
+    color: #c4b5fd;
+    text-decoration: none;
+    margin-right: 6px;
+}
+
+.actions-cell .link-small:hover {
+    text-decoration: underline;
+}
+
+.link-danger {
+    color: #fecaca;
+}
+
+/* ===== PILL ДЛЯ СПОСОБОВ ОПЛАТЫ ===== */
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+}
+
+.pill-CASH {
+    background: rgba(52, 211, 153, 0.15);
+    color: #6ee7b7;
+}
+
+.pill-CARD {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+}
+
+.pill-ONLINE {
+    background: rgba(236, 72, 153, 0.25);
+    color: #f9a8d4;
+}
+
+/* ===== МАЛЕНЬКИЕ ТАБЛИЦЫ И ИНЛАЙН-ФОРМЫ ===== */
+
+.data-table.small th,
+.data-table.small td {
+    font-size: 12px;
+}
+
+.inline-form {
+    margin-top: 10px;
+}
+
+.inline-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.inline-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+    flex: 0 0 auto;
+}
+
+.inline-field.grow {
+    flex: 1 1 200px;
+}
+
+.inline-field label {
+    font-size: 11px;
+    color: #a3a3c5;
+    margin-bottom: 2px;
+}
+
+.inline-field input,
+.inline-field select {
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid #26263a;
+    background: #0f1016;
+    color: #f5f5f5;
+    font-size: 13px;
+}
+
+/* ========================================================= */
+/* ===== КАЛЕНДАРЬ КОМНАТ — ШАХМАТКА + БАРЫ БРОНИ ===== */
+/* ========================================================= */
+
+/* сетка календаря (та, где классы cal-table / cal-cell) */
+
+.cal-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border-top: 1px solid #26263a;
+    border-right: 1px solid #26263a;
+}
+
+.cal-table th,
+.cal-table td {
+    border-left: 1px solid #26263a;
+    border-bottom: 1px solid #26263a;
+}
+
+/* левая колонка с комнатой */
+
+.cal-room-header,
+.calendar-room-header {
+    width: 140px;
+    background: #17172a;
+    text-align: left;
+    font-size: 13px;
+    padding: 6px 10px;
+}
+
+.cal-room-cell {
+    background: #141427;
+    width: 150px;
+    padding: 6px 10px;
+}
+
+.cal-room-number,
+.room-number {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.cal-room-type,
+.room-type {
+    font-size: 11px;
+    color: #a3a3c5;
+}
+
+/* заголовки дней */
+
+.cal-day-header,
+.calendar-day-header {
+    text-align: center;
+    background: #17172a;
+    padding: 4px 2px;
+}
+
+.cal-day-number,
+.calendar-day-number {
+    font-weight: 600;
+    color: #e5e5ff;
+    font-size: 12px;
+}
+
+.cal-day-weekday,
+.calendar-day-weekday {
+    font-size: 10px;
+    color: #9ca3af;
+}
+
+/* ячейка сетки календаря */
+
+.cal-cell,
+.calendar-cell {
+    width: 52px;
+    height: 30px;
+    padding: 0;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* шахматный фон для cal-cell (если нужно по чётности столбца) */
+.cal-table tbody tr td.cal-cell:nth-child(odd) {
+    background: #10101b;
+}
+
+.cal-table tbody tr td.cal-cell:nth-child(even) {
+    background: #151527;
+}
+
+/* подпись гостя (если нужно внутри бара / ячейки) */
+
+.booking-label {
+    font-size: 10px;
+    color: #f9fafb;
+    padding: 2px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== БАРЫ БРОНИ (ПАРАЛЛЕЛОГРАММ КАК В CLOCK) ===== */
+
+/* базовый вид бара */
+
+.cal-bar {
+    height: 26px;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+
+    /* форма-параллелограмм БЕЗ наклона текста */
+    border-radius: 999px;
+    clip-path: polygon(100% 0, 100% 0, 0% 100%, 0 100%);
+
+    padding: 0 14px;
+    overflow: hidden;
+
+    font-family: "Gilroy", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;          /* крупнее текст */
+    font-weight: 600;
+    color: #fff;
+}
+
+
+
+/* текст выпрямляем, чтобы не был наклонён */
+
+.cal-bar-text {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* начало бара — половина ячейки справа */
+
+.cal-bar--start {
+    margin-left: 50%;
+    width: 50%;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+/* середина — полностью вся ячейка */
+
+.cal-bar--middle {
+    width: 100%;
+    margin-left: 0;
+}
+
+/* конец бара — половина ячейки слева */
+
+.cal-bar--end {
+    width: 50%;
+    margin-left: 0;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* цвета по статусам */
+
+.cal-bar--expected {
+    background: #f5f5ff;
+    color: #111;
+    border: 1px solid #d4d4ff;
+}
+
+.cal-bar--active {
+    background: #a020f0;
+    color: #fff;
+}
+
+.cal-bar--checkedout {
+    background: #ff9ec9;
+    color: #222;
+}
+
+/* иконки долга / переплаты (кружки перед именем гостя) */
+
+.cal-bar-flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    margin-right: 8px;
+    font-size: 12px;
+}
+
+
+.cal-bar-flag--due {
+    background: #ff4d4f;
+    color: #fff;
+}
+
+.cal-bar-flag--overpaid {
+    background: #24c38b;
+    color: #fff;
+}
+
+/* ячейки с бронированием */
+.cal-cell--busy {
+    position: relative;
+}
+
+/* убираем вертикальную границу между занятыми ячейками,
+   чтобы бар выглядел сплошным */
+.cal-cell--busy + .cal-cell--busy {
+    border-left-color: transparent;
+}
+
+/* контейнер для сетки календаря и слоя с барами */
+.calendar-grid-wrapper {
+    position: relative;
+}
+
+/* слой, поверх которого рисуются бары */
+#calendar-bars-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* чтобы клик сквозь слой шёл в бары, а не в фон */
+}
+
+/* глобальный бар-бронирование */
+
+.cal-bar-global {
+    position: absolute;
+    height: 30px;
+
+    background: #a020f0; /* базовый цвет — потом меняется классами */
+    border-radius: 999px;
+    /* форма-параллелограмм */
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+
+    color: #fff;
+    font-family: "Gilroy", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: auto; /* чтобы бар был кликабельным */
+}
+
+.cal-bar-global-text {
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* цвета по статусам */
+
+.cal-bar-global.cal-bar--expected {
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.cal-bar-global.cal-bar--active {
+    background: #a020f0;
+    color: #f9fafb;
+}
+
+.cal-bar-global.cal-bar--checkedout {
+    background: #ff9ec9;
+    color: #111827;
+}
+
+/* иконки долга/переплаты через псевдоэлемент */
+
+.cal-bar-global.cal-bar--due::before,
+.cal-bar-global.cal-bar--overpaid::before {
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+.cal-bar-global.cal-bar--due::before {
+    content: "⚠";
+}
+
+.cal-bar-global.cal-bar--overpaid::before {
+    content: "✔";
+}

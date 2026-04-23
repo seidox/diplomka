@@ -1,0 +1,250 @@
+{% extends 'pms/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Бронирование №{{ booking.id }}</h1>
+        <p class="page-subtitle">
+            {{ booking.arrival_date|date:"d.m.Y" }} — {{ booking.departure_date|date:"d.m.Y" }},
+            {% if booking.room %}
+                {{ booking.room.room_type.name }} №{{ booking.room.number }}
+            {% else %}
+                {{ booking.room_type.name }}
+            {% endif %}
+        </p>
+    </div>
+    <div>
+        <span class="status-badge status-{{ booking.status }}">
+            {{ booking.get_status_display }}
+        </span>
+    </div>
+</div>
+
+<div class="summary-cards">
+    <div class="summary-card">
+        <div class="label">Сумма к оплате</div>
+        <div class="value">
+            {{ booking.total_price }}
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="label">Оплачено</div>
+        <div class="value">
+            {{ paid_amount }}
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="label">Баланс</div>
+        <div class="value">
+            {% if balance > 0 %}
+                {{ balance }} (гость должен)
+            {% elif balance < 0 %}
+                {{ balance }} (переплата)
+            {% else %}
+                0 (оплачено полностью)
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="detail-layout">
+
+    <!-- Левая колонка: гость, проживание, заметка -->
+    <div class="card">
+        <h2 class="section-title">Информация о госте</h2>
+        <div class="detail-grid">
+            <div class="detail-item">
+                <span class="label">Фамилия, Имя</span>
+                <span class="value">
+                    {{ booking.guest.last_name }} {{ booking.guest.first_name }}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Телефон</span>
+                <span class="value">
+                    {{ booking.guest.phone|default:"—" }}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="label">E-mail</span>
+                <span class="value">
+                    {{ booking.guest.email|default:"—" }}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Компания</span>
+                <span class="value">
+                    {{ booking.guest.company|default:"—" }}
+                </span>
+            </div>
+        </div>
+
+        <h2 class="section-subtitle">Размещение</h2>
+        <div class="detail-grid">
+            <div class="detail-item">
+                <span class="label">Тип номера</span>
+                <span class="value">
+                    {% if booking.room %}
+                        {{ booking.room.room_type.name }}
+                    {% else %}
+                        {{ booking.room_type.name }}
+                    {% endif %}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Номер</span>
+                <span class="value">
+                    {% if booking.room %}
+                        {{ booking.room.number }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Дата заезда</span>
+                <span class="value">
+                    {{ booking.arrival_date|date:"d.m.Y" }}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Дата выезда</span>
+                <span class="value">
+                    {{ booking.departure_date|date:"d.m.Y" }}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Количество гостей</span>
+                <span class="value">
+                    {{ booking.guests_count }}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Источник</span>
+                <span class="value">
+                    {{ booking.get_source_display|default:booking.source }}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Статус</span>
+                <span class="value">
+                    <span class="status-badge status-{{ booking.status }}">
+                        {{ booking.get_status_display }}
+                    </span>
+                </span>
+            </div>
+        </div>
+
+        <div class="detail-note">
+            <span class="label">Примечание</span>
+            <p>
+                {{ booking.note|default:"Нет примечаний" }}
+            </p>
+        </div>
+
+        <div class="detail-actions">
+            <a href="{% url 'pms:booking_edit' booking.id %}" class="btn-secondary">
+                Редактировать бронь
+            </a>
+
+            {% if booking.status == 'BOOKED' or booking.status == 'CONFIRMED' %}
+                <a href="{% url 'pms:booking_checkin' booking.id %}" class="btn-primary">
+                    Зарегистрировать (Check-in)
+                </a>
+            {% endif %}
+
+            {% if booking.status == 'CHECKED_IN' %}
+                <a href="{% url 'pms:booking_checkout' booking.id %}" class="btn-primary">
+                    Отметить выезд (Check-out)
+                </a>
+            {% endif %}
+
+            <a href="{% url 'pms:booking_cancel' booking.id %}" class="btn-secondary btn-danger">
+                Отменить бронь
+            </a>
+        </div>
+    </div>
+
+    <!-- Правая колонка: платежи и баланс -->
+    <div class="card">
+        <h2 class="section-title">Платежи</h2>
+
+        <table class="data-table small">
+            <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Сумма</th>
+                <th>Метод</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for p in payments %}
+                <tr>
+                    <td>{{ p.created_at|date:"d.m.Y H:i" }}</td>
+                    <td>
+                        {% if p.is_canceled %}
+                            <span style="color:#ff6b81;">-{{ p.amount }}</span>
+                        {% else %}
+                            {{ p.amount }}
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="pill pill-{{ p.method }}">
+                            {{ p.get_method_display }}
+                        </span>
+                    </td>
+                    <td class="actions-cell">
+                        <a href="{% url 'pms:payment_edit' p.id %}" class="link-small">
+                            Изменить
+                        </a>
+                        <a href="{% url 'pms:payment_cancel' p.id %}" class="link-small link-danger">
+                            Аннулировать
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">Платежей пока нет</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="detail-actions" style="margin-top: 16px;">
+            <a href="{% url 'pms:payment_add' booking.id %}" class="btn-primary">
+                Добавить платеж
+            </a>
+        </div>
+
+
+        <h2 class="section-subtitle">Итоги по оплате</h2>
+        <div class="detail-grid">
+            <div class="detail-item">
+                <span class="label">Сумма к оплате</span>
+                <span class="value">{{ booking.total_price }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Оплачено</span>
+                <span class="value">{{ paid_amount }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Баланс</span>
+                <span class="value">
+                    {% if balance > 0 %}
+                        {{ balance }} — гость должен
+                    {% elif balance < 0 %}
+                        {{ balance }} — переплата
+                    {% else %}
+                        0 — оплачено полностью
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

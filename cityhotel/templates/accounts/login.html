@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card">
+        <h1 class="page-title-centered auth-title">Вход</h1>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="auth-field">
+                <label for="{{ form.username.id_for_label }}">Логин</label>
+                {{ form.username }}
+            </div>
+            <div class="auth-field">
+                <label for="{{ form.password.id_for_label }}">Пароль</label>
+                {{ form.password }}
+            </div>
+
+            <button type="submit" class="btn--primary auth-submit">Войти</button>
+
+            {% if google_enabled %}
+                {% include "accounts/partials/_google_login.html" %}
+            {% endif %}
+        </form>
+
+        <div class="auth-links">
+            <a class="auth-link-btn" href="{% url 'accounts:register' %}">Нет аккаунта? Зарегистрируйтесь</a>
+            <a class="auth-link-btn auth-link-btn--secondary" href="{% url 'accounts:password_reset' %}">Забыли пароль?</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

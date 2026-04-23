@@ -1,0 +1,140 @@
+.flatpickr-calendar {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important;
+  border: 1px solid #d8dadd !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12) !important;
+  width: 360px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+.flatpickr-calendar,
+.flatpickr-months,
+.flatpickr-innerContainer {
+  background: #fdfdfd !important;
+  color: #0f172a !important;
+}
+.flatpickr-innerContainer {
+  border-top: 1px solid #e5e7eb !important;
+}
+.flatpickr-months .flatpickr-month {
+  height: 46px !important;
+  line-height: 46px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.flatpickr-current-month {
+  padding: 0 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+.flatpickr-current-month .cur-month {
+  font-weight: 900 !important;
+  font-size: 17px !important;
+  color: #0f172a !important;
+}
+.flatpickr-current-month .cur-year {
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+}
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  color: #111827 !important;
+  fill: #111827 !important;
+  width: 34px !important;
+  height: 34px !important;
+  margin-top: 6px !important;
+  border-radius: 8px !important;
+  position: absolute !important;
+}
+.flatpickr-months .flatpickr-prev-month {
+  left: 10px !important;
+}
+.flatpickr-months .flatpickr-next-month {
+  right: 10px !important;
+}
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke-width: 2 !important;
+}
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+  background: #eeeeef !important;
+}
+.flatpickr-weekdays {
+  margin: 6px 12px 2px 12px !important;
+}
+.flatpickr-weekday {
+  color: #111827 !important;
+  font-weight: 800 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.01em !important;
+  text-align: center !important;
+}
+.flatpickr-days {
+  padding: 4px 12px 12px 12px !important;
+  width: 100% !important;
+}
+.flatpickr-days .dayContainer {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  grid-auto-rows: 32px !important;
+  column-gap: 6px !important;
+  row-gap: 10px !important;
+  justify-items: stretch !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.flatpickr-day {
+  height: 32px !important;
+  width: 100% !important;
+  line-height: 32px !important;
+  border-radius: 8px !important;
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  border: 1px solid transparent !important;
+}
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  background: #f1f2f5 !important;
+  border-color: #1f2937 !important;
+}
+.flatpickr-day.today {
+  border-color: #8b7350 !important;
+  background: #fff !important;
+  font-weight: 800 !important;
+}
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  background: #fff !important;
+  color: #111827 !important;
+  border-color: #8b7350 !important;
+  box-shadow: inset 0 0 0 2px #8b7350 !important;
+}
+.flatpickr-day.inRange {
+  background: #ebedef !important;
+  color: #0f172a !important;
+}
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+  color: #cbd5e1 !important;
+}
+.flatpickr-day:not(.prevMonthDay):not(.nextMonthDay):not(.disabled) {
+  color: #111827 !important;
+}
+.flatpickr-day.disabled,
+.flatpickr-day.notAllowed {
+  color: #cbd5e1 !important;
+  border-color: transparent !important;
+}
+.flatpickr-day.nextMonthDay {
+  color: #cbd5e1 !important;
+}
